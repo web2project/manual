@@ -1,5 +1,50 @@
 # Appendix C: Release Notes {#release-notes}
 
+## v5.0.1 Release Notes {#release-notes-5.0.1}
+
+**Release Date:** 3 December 2026
+
+I> **Note:** v5.0.1 is a security release for v5.0.0. It fixes the four security advisories below, direct downloads from `files/` on Apache 2.4, and the vCard export; all v5.0.0 sites should upgrade.
+I>
+I> Changes that affect upgrades or Add On modules:
+I>
+I> * No database migrations and no Composer changes: replace the files and you're done. Make sure the new `.htaccess` files are copied too (in the web2project folder, `files/` and `files/temp/`).
+I> * On nginx, or on Apache with `AllowOverride None`, block `files/` in the server configuration: see [Server and Database Configuration](#files-and-folders).
+I> * Private events and private contacts are visible only to their owner, everywhere. Before, they were hidden in lists but opened by id for anyone, administrators included.
+I> * Importing tasks into a project needs view access to the source project, and copies only the tasks the importing user can see.
+I> * For Add On modules: `w2p_Core_BaseObject::load()` now checks `canView()` after it reads the row, so a `canView()` that looks at the record's own fields works as intended. Edit and delete checks that need the stored record, rather than the values in the request, can use the new `canViewStored()`.
+
+### Downloading & Installing
+
+The only official distribution site is [GitHub](https://github.com/web2project/web2project/releases). Check out the [installation chapter](#installation) to get started.
+
+### Reporting Problems
+
+For more information, support, or to discuss upcoming features, please visit [Discussions](https://github.com/orgs/web2project/discussions). Report any issues you find in the [issue tracker](https://github.com/web2project/web2project/issues), and mark feature requests as requests rather than bugs.
+
+### Fixes/Bugs Closed
+
+* Security
+  * Private events can't be opened, edited or deleted by other users, and events in a project the user is denied can't be opened or changed by id ([GHSA-67h6-cg3r-w65f](https://github.com/web2project/web2project/security/advisories/GHSA-67h6-cg3r-w65f), reported by kats1123)
+  * Files and links in a project the user is denied can't be edited, moved out of the project (to download them) or deleted, and its links can't be opened by id ([GHSA-63pq-jm27-h4jf](https://github.com/web2project/web2project/security/advisories/GHSA-63pq-jm27-h4jf), reported by kats1123)
+  * Private contacts can't be opened, deleted or exported as vCard by other users ([GHSA-8xfc-h443-93qw](https://github.com/web2project/web2project/security/advisories/GHSA-8xfc-h443-93qw), reported by kats1123)
+  * Importing tasks only works from a project the user can see, and only copies the tasks they can see ([GHSA-fwr6-hjff-cvfp](https://github.com/web2project/web2project/security/advisories/GHSA-fwr6-hjff-cvfp), reported by kats1123)
+  * Direct requests to `files/` and `files/temp/` are refused on Apache 2.4. Before, `files/.htaccess` used Apache 2.2 syntax that Apache 2.4 rejects (`files/` answered with a 500 error instead of a deny), and `files/temp/.htaccess` allowed downloads. The web2project folder's own `.htaccess` also works on Apache 2.4 without `mod_access_compat` now; before, every request failed with a 500 error.
+  * Uploaded files are stored under random names. Before, the name was mostly the time of the upload and could be guessed, so on a server that serves `files/` directly a guessed name was a download. Existing files keep their names.
+* Contacts: the vCard export works again on PHP 8. It failed with an error for every contact.
+
+### Misc Changes/Improvements
+
+* All 612 unit tests pass (15 new tests for the fixes above)
+* Version set to 5.0.1
+
+### Open/Known Issues
+
+* Uploaded files are still stored inside the web root. On nginx, or on Apache with `AllowOverride None`, `files/` must be blocked in the server configuration ([#394](https://github.com/web2project/web2project/issues/394)). See [Security Notes](#security-notes).
+* The other known issues listed for [v5.0.0](#release-notes-5.0.0) still apply; several are planned for v5.1.0.
+
+## v5.0.0 Release Notes {#release-notes-5.0.0}
+
 **Release Date:** 23 November 2026
 
 I> **Note:** v5.0.0 is the first major release since v4.0.2 (March 2026). Its primary goals were a new Bootstrap 5.3 interface, the removal of long-deprecated code and features, and a broad sweep of security, permission and data-integrity fixes. It rolls up the three release candidates ([rc1](#release-notes-rc1), [rc2](#release-notes-rc2) and [rc3](#release-notes-rc3)), which are now deprecated, and includes all of their changes plus the fixes made since rc3.
@@ -17,15 +62,7 @@ I> * A task's **Access** setting (Protected, Participant, Private) applies every
 I> * Translation files are read as data instead of being run with `eval()`.
 I> * See [Upgrading to v5.0](#installation) and [Updating Add On Modules for v5.0](#upgrading-modules) before you upgrade.
 
-## Downloading & Installing
-
-The only official distribution site is [GitHub](https://github.com/web2project/web2project/releases). Check out the [installation chapter](#installation) to get started.
-
-## Reporting Problems
-
-For more information, support, or to discuss upcoming features, please visit [Discussions](https://github.com/orgs/web2project/discussions). Report any issues you find in the [issue tracker](https://github.com/web2project/web2project/issues), and mark feature requests as requests rather than bugs.
-
-## New Features
+### New Features
 
 * New Bootstrap 5.3 interface
   * Bootstrap 5.3.8 is bundled with the application, so no CDN is needed
@@ -56,7 +93,7 @@ For more information, support, or to discuss upcoming features, please visit [Di
 * The contact page shows tabs added by Add On modules, such as Todos ([#561](https://github.com/web2project/web2project/issues/561))
 * A German help page; the help window links to the docs site, GitHub Discussions and the issue tracker
 
-## Fixes/Bugs Closed
+### Fixes/Bugs Closed
 
 * Security
   * Role changes are checked per account and per role. Without System edit rights, users can't change their own roles, grant or remove the Administrator role, or change an Administrator's roles ([GHSA-qqx6-f7cc-3wf2](https://github.com/web2project/web2project/security/advisories/GHSA-qqx6-f7cc-3wf2), reported by M4ru-0x03)
@@ -123,7 +160,7 @@ For more information, support, or to discuss upcoming features, please visit [Di
 * PHP 8
   * A logged-in crawl of the core pages logs no PHP warnings or notices; fixes include `arraySelect()` taking its list by value ([#554](https://github.com/web2project/web2project/issues/554)), module install and remove ([#563](https://github.com/web2project/web2project/issues/563)), `Date_Span` (zero on PHP 8) replaced, and `loadFull()`'s parameter order
 
-## Misc Changes/Improvements
+### Misc Changes/Improvements
 
 * Removed
   * PDF output (reports, Gantt charts and forums) and the dead PDF code outside lib/ ([#392](https://github.com/web2project/web2project/issues/392))
@@ -141,9 +178,9 @@ For more information, support, or to discuss upcoming features, please visit [Di
 * Unit tests run on PHPUnit 11.5, including the include tests, with new tests for the fixes above. They use their own database, built as a fresh install with `php unit_tests/build-test-db.php`, and never the one in `includes/config.php`. All 597 tests pass (120 are skipped or incomplete).
 * Version set to 5.0.0 (Composer package 5.0)
 
-## Open/Known Issues
+### Open/Known Issues
 
-* Uploaded files are stored inside the web root and protected only by an Apache 2.2-style `.htaccess` ([#394](https://github.com/web2project/web2project/issues/394), [#395](https://github.com/web2project/web2project/issues/395)). See [Security Notes](#security-notes).
+* Uploaded files are stored inside the web root and protected only by an Apache 2.2-style `.htaccess` ([#394](https://github.com/web2project/web2project/issues/394), [#395](https://github.com/web2project/web2project/issues/395)). See [Security Notes](#security-notes). [v5.0.1](#release-notes-5.0.1) makes the `.htaccess` files work on Apache 2.4.
 * [#535](https://github.com/web2project/web2project/issues/535) / [#536](https://github.com/web2project/web2project/issues/536) Converted dotProject sites lack some module rows and keep dotProject column types
 * [#538](https://github.com/web2project/web2project/issues/538) `updateLogin()` logs "Undefined array key" warnings on every user save; [#555](https://github.com/web2project/web2project/issues/555) PHP 8.2 dynamic property deprecations remain in a few classes
 * [#478](https://github.com/web2project/web2project/issues/478) A save refused for lack of permission shows an empty error message
@@ -153,7 +190,7 @@ For more information, support, or to discuss upcoming features, please visit [Di
 
 ## v5.0.0-rc1 Release Notes {#release-notes-rc1}
 
-W> **Deprecated:** v5.0.0-rc1 was a release candidate and is no longer supported. The official release is **web2project v5.0.0** (23 November 2026), which includes everything below. See the [v5.0.0 Release Notes](#release-notes) and install v5.0.0 instead.
+W> **Deprecated:** v5.0.0-rc1 was a release candidate and is no longer supported. The official release is **web2project v5.0.0** (23 November 2026), which includes everything below. See the [v5.0.0 Release Notes](#release-notes-5.0.0) and install v5.0.0 instead.
 
 **Release Date:** 16 October 2026
 
@@ -280,7 +317,7 @@ I> The primary goals of this release were a new Bootstrap 5.3 interface, the rem
 
 ## v5.0.0-rc2 Release Notes {#release-notes-rc2}
 
-W> **Deprecated:** v5.0.0-rc2 was a release candidate and is no longer supported. The official release is **web2project v5.0.0** (23 November 2026), which includes everything below. See the [v5.0.0 Release Notes](#release-notes) and install v5.0.0 instead.
+W> **Deprecated:** v5.0.0-rc2 was a release candidate and is no longer supported. The official release is **web2project v5.0.0** (23 November 2026), which includes everything below. See the [v5.0.0 Release Notes](#release-notes-5.0.0) and install v5.0.0 instead.
 
 **Release Date:** 23 October 2026
 
@@ -378,7 +415,7 @@ I> The primary goals of this release were security hardening (CSRF tokens on eve
 
 ## v5.0.0-rc3 Release Notes {#release-notes-rc3}
 
-W> **Deprecated:** v5.0.0-rc3 was a release candidate and is no longer supported. The official release is **web2project v5.0.0** (23 November 2026), which includes everything below. See the [v5.0.0 Release Notes](#release-notes) and install v5.0.0 instead.
+W> **Deprecated:** v5.0.0-rc3 was a release candidate and is no longer supported. The official release is **web2project v5.0.0** (23 November 2026), which includes everything below. See the [v5.0.0 Release Notes](#release-notes-5.0.0) and install v5.0.0 instead.
 
 **Release Date:** 7 November 2026
 
