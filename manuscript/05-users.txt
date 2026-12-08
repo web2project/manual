@@ -33,7 +33,7 @@ Changing a User's roles needs edit rights on that User. Without edit rights on S
 
 ### Add / Deny Permissions
 
-{float=right}
+{width: "60%"}
 ![A user's Permissions tab](images/users/permissions.png)
 
 There are five attributes which can be connected with any Module to expand or limit these basic Roles as needed. The attributes are Access, Add, Delete, Edit, and View and can be assigned to the Module as a whole or to specific aspects of the Module. For example, a Resource Manager type user might have a Project worker role supplemented with Allow permissions to Access, Add, View in the User Admin. This would give him access to create new users as necessary without the ability to delete users. To further safeguard against abuse of this account, the System Administrator could add Deny permissions to anything done by the Resource Manager user to the System Administrator account.

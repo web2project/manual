@@ -52,8 +52,8 @@ W> If you run into any problems, we recommend that you resolve the issue and the
 
 ## Upgrade Instructions {#upgrade-instructions}
 
-{float=right}
-![Apply System Updates](images/system-admin/upgrade.png)
+{width: "60%"}
+![Apply System Updates](images/system-admin/upgrade-centred.png)
 
 1. Back up your database and `files` folder. You can never have too many backups.
 2. Download the latest release from [GitHub](https://github.com/web2project/web2project/releases) and uncompress it.

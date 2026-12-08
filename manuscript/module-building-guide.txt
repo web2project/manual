@@ -128,19 +128,14 @@ In this section, we'll use the relatively simple Company to walk through the mec
 
 **Note:** *For all intents and purposes, web2project/index.php?m=companies and web2project/?m=companies are the same Url most of the time. When a specific file is not specified (as in the second Url), the webserver itself will insert what it understands to be the default file which is index.php the vast majority of the time. Therefore index.php is excluded from all of the urls below.*
 
-{column-widths: "42% 26% 32%"}
-| Url  | Maps to | Description |
-| --- | --- | --- |
-| ?m=companies | companies/index.php | Usually the default list screen of the module |
-| ?m=companies&a=addedit | companies/addedit.php | Screen to create a new CCompany resource |
-| ?m=companies&a=addedit&company_id={n} | companies/addedit.php | View to edit a CCompany resource, identified by the id |
-| ?m=companies&dosql=do_company_aed | companies/do_company_aed.php | The controller which receives the POST from the ?m=companies&a=addedit form |
-| ?m=companies&a=view&company_id={n} | companies/view.php | Screen to view a CCompany resource, identified by the id; |
-| *not directly addressable* | vw_companies.php | included by other files |
-| *not directly addressable* | vw_contacts.php | included by other files |
-| *not directly addressable* | vw_depts.php | included by other files |
-| *not directly addressable* | vw_projects.php | included by other files |
-| *not directly addressable* | vw_users.php | included by other files |
+Each URL maps to a file in the module:
+
+* `?m=companies` → `companies/index.php`: usually the default list screen of the module
+* `?m=companies&a=addedit` → `companies/addedit.php`: the screen to create a new CCompany resource
+* `?m=companies&a=addedit&company_id={n}` → `companies/addedit.php`: the screen to edit a CCompany resource, identified by the id
+* `?m=companies&dosql=do_company_aed` → `companies/do_company_aed.php`: the controller which receives the POST from the `?m=companies&a=addedit` form
+* `?m=companies&a=view&company_id={n}` → `companies/view.php`: the screen to view a CCompany resource, identified by the id
+* `vw_companies.php`, `vw_contacts.php`, `vw_depts.php`, `vw_projects.php` and `vw_users.php` aren't directly addressable; other files include them
 
 ### Class Structure
 

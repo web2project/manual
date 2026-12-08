@@ -6,7 +6,7 @@ Select Contacts in the sidebar to open the module. Contacts are also attached to
 
 ### Creating a Contact (Contact Add/Edit Page)
 
-{float=right}
+{width: "60%"}
 ![Creating a Contact](images/contacts/addedit.png)
 
 Creating your first contact is simple. Choose "New Contact" from the "New Item" menu, or select Contacts in the sidebar and then the "New contact" button. A contact doesn't need a login; it is simply an entry in the shared address book.
