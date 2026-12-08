@@ -10,7 +10,7 @@ Companies may have a tree of [Departments](#module-departments) associated with 
 
 ### Create a Company
 
-{float=right}
+{width: "60%"}
 ![Create a Company](images/companies/addedit.png)
 
 To create a Company, choose "New Company" from the "New Item" menu at the top of any page, or select Companies in the sidebar and then the "New company" button.
@@ -40,7 +40,7 @@ Below the details are the tabs. The tabs that appear depend on which modules are
 
 ### List Companies
 
-{float=right}
+{width: "60%"}
 ![List Companies](images/companies/index.png)
 
 The Companies list shows the companies you are allowed to see. It has an "All Companies" tab and one tab per company type. The types are the *CompanyType* lookup values in System Admin; a new installation has Not Applicable, Client, Vendor, Supplier, Consultant, Government and Internal.

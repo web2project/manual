@@ -58,7 +58,7 @@ The third is the task reminder. When *Send Task Reminders* is on (System Admin �
 
 ### Tasks List (Tasks index page)
 
-{float=right}
+{width: "60%"}
 ![The Tasks list](images/tasks/index.png)
 
 Select Tasks from the navigation to see the Tasks list. There are a number of filters at the top of the page.
@@ -164,7 +164,7 @@ For organizations which require extensive reporting or accountability – especi
 
 ### Costcode Management
 
-{float=right}
+{width: "60%"}
 ![The Billing Code Table](images/system-admin/billing_code.png)
 
 Costcodes – called Billing Codes, Project Codes, etc by some organizations – are a simple method of allowing different users to track their time against specific types of tasks on individual task log entries. Some of this information can be used to track the type of work performed – such as administrative work versus development work – or even between different developers with differing billing rates. The [Billing Code Table](#billing-codes) in System Admin is where you set them up, and [Project Budgeting](https://docs.web2project.net/docs/project-budgeting.html) explains how they feed the budget figures.

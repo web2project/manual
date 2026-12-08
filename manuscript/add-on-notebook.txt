@@ -57,14 +57,14 @@ When you edit a note, the form also shows who created it and who changed it last
 
 #### Viewing a Note
 
-{float=right}
+{width: "60%"}
 ![Notebook View](images/notebook/view.png)
 
 Click a note's title to open it. The left column shows where the note is filed and who wrote and last changed it; the right column shows its category, status, link and body. "Edit Note" and "Delete Note" appear only if your role lets you edit or delete it.
 
 #### Notes Tabs on Other Pages
 
-{float=right}
+{width: "60%"}
 ![A Project's Notes Tab](images/notebook/project_tab.png)
 
 Companies, projects and tasks each get a **Notes** tab listing the notes filed on them, with an "Add Note" button. A company's tab also lists the notes on its projects. Each user's page has a Notes tab with the notes that user wrote.

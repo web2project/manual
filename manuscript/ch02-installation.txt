@@ -15,13 +15,13 @@ More detail on each of these is in [Server and Database Configuration](#server-c
 
 ## Install Instructions
 
-{float=right}
+{width: "60%"}
 ![Installer: start](images/installer/welcome.png)
 
-{float=right}
+{width: "60%"}
 ![Installer step 1: requirements](images/installer/requirements.png)
 
-{float=right}
+{width: "60%"}
 ![Installer step 2: database settings](images/installer/database.png)
 
 {float=right}

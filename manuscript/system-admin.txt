@@ -44,7 +44,7 @@ The System Admin page is split into these sections:
 
 ## Applying System Updates
 
-{float=right}
+{width: "60%"}
 ![Apply System Updates](images/system-admin/upgrade.png)
 
 After you upgrade, *Apply System Updates* runs the database migrations that haven't been applied yet. It lists any SQL errors it hits; a clean upgrade reports none. See the [Installation Guide](#upgrade-instructions).
@@ -369,7 +369,7 @@ For organizations who perform contracting for other organizations often have rep
 
 ## System Lookup Keys
 
-{float=right}
+{width: "60%"}
 ![System Lookup Keys](images/system-admin/system_lookup_keys.png)
 
 System Lookup Keys and System Lookup Values are used together to build drop-down lists, tabs and similar pre-set choices.
@@ -378,7 +378,7 @@ System Lookup Keys and System Lookup Values are used together to build drop-down
 
 ## System Lookup Values
 
-{float=right}
+{width: "60%"}
 ![System Lookup Values](images/system-admin/system_lookup_values.png)
 
 System Lookup Values hold the choices themselves. This includes standard drop-down lists and tabs such as those on the Projects list.

@@ -29,7 +29,7 @@ The Login/Logouts filter shows the sessions that administrators ended from the A
 
 #### History on a project
 
-{float=right}
+{width: "60%"}
 ![A project's History tab](images/history/project_tab.png)
 
 Projects also have a History tab, which lists the changes to that project.

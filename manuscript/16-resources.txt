@@ -23,14 +23,14 @@ To create a new resource, select the "New Resource" button at the top of the pag
 
 ### Resource View
 
-{float=right}
+{width: "60%"}
 ![View a Resource](images/resources/view.png)
 
 The resource view shows the resource's **Identifier**, **Name**, **Type**, **Percent Allocation** (its maximum allocation) and **Description**. The links at the top go back to the list or to editing the resource.
 
 ### Add or Edit a Resource
 
-{float=right}
+{width: "60%"}
 ![Edit a Resource](images/resources/addedit.png)
 
 The form has these fields:

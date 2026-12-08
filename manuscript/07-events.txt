@@ -47,7 +47,7 @@ How-to use this page:
 
 #### View a Specific Day's Events (Day View Page)
 
-{float=right}
+{width: "60%"}
 ![View a Specific Day's Events](images/events/view_day.png)
 
 On this interface the user will be able to see what is going on, on a given date as well as the Tasks and Events set for that date considering the available filters.
@@ -90,7 +90,7 @@ From this page you can:
 
 #### View a Month (Month View Page)
 
-{float=right}
+{width: "60%"}
 ![View a Month](images/events/view_month.png)
 
 The Monthly view shows the user which Tasks and/or Events are scheduled for each day in the Month.

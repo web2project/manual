@@ -48,7 +48,7 @@ User Admin has four tabs: Active Users, Inactive Users, User Log and Active Sess
 
 #### Active Users
 
-{float=right}
+{width: "60%"}
 ![Active Users](images/users/active.png)
 
 The Active Users tab lists the Users who have a Role. By default the columns are:
@@ -64,7 +64,7 @@ The Active Users tab lists the Users who have a Role. By default the columns are
 
 #### Inactive Users
 
-{float=right}
+{width: "60%"}
 ![Inactive Users](images/users/inactive.png)
 
 Inactive users are users who do not have a Role assigned to them. When a person signs up from the login page they start here, and the system administrator receives an e-mail asking them to assign a Role. A login name chosen at sign-up may only contain letters and digits, must be at least the *Minimum Username Length* (System Admin → System Configuration) and is stored in lower case. New LDAP users also start here.
@@ -73,14 +73,14 @@ W> Public sign-up is on by default. It has bot protection but no captcha; see [S
 
 #### User Log
 
-{float=right}
+{width: "60%"}
 ![User Log](images/users/userlog.png)
 
 The User Log tab shows the login history for all users or one user over a date range you choose with the two calendars. Each row shows the First Name, Last Name, Internet Address and the times the session started and ended (Date Time IN and Date Time OUT). A login stays open until the user logs out or the session expires.
 
 #### Active Sessions
 
-{float=right}
+{width: "60%"}
 ![Active Sessions](images/users/sessions.png)
 
 The Active Sessions tab lists everyone logged in now, with their Login Name, Real Name, Company, login time and Internet Address. For each one you can **end user session**, which closes that one login, or **force user logout**, which closes every session that user has open.
@@ -111,7 +111,7 @@ Below that are the tabs:
 
 ### Edit User Preferences
 
-{float=right}
+{width: "60%"}
 ![Editing a user's preferences](images/users/user_prefs.png)
 
 Each User's preferences override the [Default User Preferences](#module-system-admin). To change them for a User, select “edit preferences” on the User's page. Users change their own under *Preferences* in the user menu.

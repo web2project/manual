@@ -34,14 +34,14 @@ From this page you can also:
 
 ### Projects Panel
 
-{float=right}
+{width: "60%"}
 ![Project panel](images/projectdesigner/project.png)
 
 The first panel is the projects panel. This is the same is the core project view page and shows detailed information about the project and its overall scope.
 
 ### Gantt Chart Panel
 
-{float=right}
+{width: "60%"}
 ![Gantt Chart panel](images/projectdesigner/gantt.png)
 
 The second panel is the Gantt Chart for this project. It shows all the task for this project in a date view timeline. For more information on web2project Gantt Charts see core modules.
@@ -114,7 +114,7 @@ Click "add" to add multiple task at once to the project.
 
 ### Files Panel
 
-{float=right}
+{width: "60%"}
 ![Files panel](images/projectdesigner/files.png)
 
 The files panel lists the files attached to the project and its tasks. See the [Files](#module-files) chapter for more information.

@@ -10,7 +10,7 @@ Note that the module is disabled by default, and must first be enabled. To enabl
 
 You can assign multiple departments to a company, and multiple contacts to a department. Using departments is another added benefit in helping you manage your contacts and projects.
 
-{float=right}
+{width: "60%"}
 ![A company's Departments tab](images/departments/company_tab.png)
 
 When you click on the department tab in the view company page you will see a list of available departments. From this tab you can:
