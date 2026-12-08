@@ -1,0 +1,27 @@
+## Project Importer
+
+Most organizations and Project Managers come from a tradition of using Microsoft Project for their planning, estimation, and management. While many prefer to continue using it after installing web2project, most people wish to import their Project templates and active projects to benefit from the collaborate aspects of web2project.
+
+### Usage
+
+Within Microsoft Project, open your project as usual. In the File Menu, select “Save As…” and under file-type, choose “xml” and save your file.
+
+Within web2project, select “Project Importer” from the *Modules* group in the sidebar.
+
+Select “Browse”, select the file you created in Step 1, and select “Import Data”.
+
+After a moment, your screen should show a summary of the imported Project with all the relevant Company, Project, Task and Assignment information.
+
+If a matching company was found, the Importer will automatically assign it. Alternatively, if there was no matching company, you can choose one or allow the Importer to create a new one.
+
+Input a Project name. If the imported name is already in use, the module will note it here.
+
+Assign the usernames who match your imported resources. Any resources not mapped to current web2project Users will automatically be created as Users in an Inactive state.
+
+### Known Issues & Limitations
+
+This module was validated with web2project v3.0 through v4.x and hasn't been updated for v5.0. Version 4.2 of the module still calls `db_insert_id()`, which v5.0 removed, when the WBS importer creates new users, so that import stops with an error. The Microsoft Project importer doesn't use the removed functions but hasn't been tested on v5.0. Test it on a copy of your system first.
+ 
+### Disclaimer
+
+Microsoft Project is an application wholly owned by Microsoft Corporation. CaseySoftware, LLC and the web2project Team does not imply or claim any involvement or ownership in any way, shape, or form.

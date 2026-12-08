@@ -1,0 +1,122 @@
+## Help Desk {#help-desk}
+
+Help Desk tracks support calls, bug reports, feature requests and complaints as tickets. A ticket records:
+
+* who asked (a user, a contact, or just a name, e-mail address and phone number)
+* who it's assigned to
+* its call type, source, status, priority, severity, service and application
+* an optional company, project and task
+* a deadline and a summary
+
+Work on a ticket is recorded as logs with hours and a cost code, and every change is kept in the ticket's history. Watchers are e-mailed when it changes. A ticket can be exported to a task in its project when it turns out to be real work.
+
+Module details:
+
+* Name: Help Desk
+* Folder: `helpdesk`
+* Creator(s): the dotProject Help Desk contributors
+* Maintainer(s): CaseySoftware, LLC
+* License: not stated in the repository
+* Minimum w2p Version: 5.0 (module version 5.0; version 0.8 is for v3.x and v4.x)
+* Maximum w2p Version: 5.0
+* Repository: [github.com/web2project/modules-helpdesk](https://github.com/web2project/modules-helpdesk)
+
+### Installation
+
+Version 5.0 of the module needs PHP 8.3 or later; the installer checks this and the Web2Project version. Install it the usual way (see [Installing New Modules](#add-on-modules)), with two extra steps:
+
+1. Before installing, make `modules/helpdesk/config.php` writable by the web server. The module's Configure page saves its settings there.
+1. After installing, give your roles access to the Help Desk module, then click “configure” to set it up.
+
+Installing adds three tables, a column on `task_log` and on `files`, and the module's System Lookup Values. Removing the module drops all of them.
+
+To upgrade from 0.3–0.8:
+
+1. Back up your database.
+1. Replace the folder, keeping your `config.php`.
+1. Click “upgrade” on View Modules.
+
+Version 5.0 stores ticket dates in UTC and shows them in each user's time zone. The upgrade converts existing deadlines and history from the system time zone, so check that setting first.
+
+### Configuration
+
+Configure needs edit rights on System Admin. It sets:
+
+* **Host company.** Users from other companies are treated as clients and can't change the assignee or status.
+* **Tickets without a company.** Whether they can be edited.
+* **Project permissions.** Whether they limit which tickets a user sees.
+* **New tickets.** The ticket-number prefix (a `sprintf` format such as `HD-%05d`), the default assignee, company and watchers.
+* **List page.** Which filters it shows.
+* **E-mail.** Whether new tickets e-mail by default, whether watchers and the requestor hear about every log or only status changes, the address for new unassigned tickets, and the subject and header.
+
+The value lists are System Lookup Values:
+
+* `HelpDeskCallType`
+* `HelpDeskSource`
+* `HelpDeskStatus`
+* `HelpDeskPriority`
+* `HelpDeskSeverity`
+* `HelpDeskService`
+* `HelpDeskApplic`
+
+Applications start with only “Not Specified”, so add your own there.
+
+### Usage
+
+Select “Help Desk” from the *Modules* group in the sidebar. The tabs are:
+
+* **Help Desk Items:** a count of tickets by call type and status. Each count links to the matching list.
+* **My Open:** open tickets assigned to you.
+* **Opened Today** and **Closed Today.**
+* **Watched Tickets:** the tickets you watch.
+
+The crumbs lead to the **list**, which filters by any field and searches titles and summaries, and to the **reports**:
+
+* **Helpdesk List:** the tickets opened in a period, with their logs.
+* **Helpdesk Task Log:** the hours logged on tickets, with cost.
+
+Click “new item” to open a ticket. Choose the requestor from your contacts, or type a name, e-mail address and phone number. Tickets are shown with a number made from the prefix and the ticket id, such as `HD-00042`. An attached file becomes a file in the ticket's project and appears on the ticket's Files tab.
+
+A ticket's page shows its details and four tabs:
+
+* **Task Logs:** the work recorded on the ticket.
+* **New Log:** add a log, and change the status, assignee or call type at the same time.
+* **Item History:** every change.
+* **Files.**
+
+Use “export this item to task” to create a task in the ticket's project, due on the ticket's deadline. Exporting closes the ticket.
+
+Projects get a Help Desk tab listing their tickets. Tasks → To-do gets a “My open Requests” tab.
+
+I> **Who sees what.** Users see the tickets of companies they can see, plus tickets they created, are assigned to or requested. Changing or deleting tickets follows their Help Desk permissions; a view-only user can't do either. A log can be changed by the user who wrote or recorded it, or by anyone who may edit the ticket.
+
+### Release Notes
+
+#### 5.0
+
+* Runs on Web2Project v5.0 and PHP 8.3. There's no PDF output, because v5.0 removed the PDF library.
+* Security:
+  * The list filters, search and sort are no longer open to SQL injection.
+  * Stored values are escaped.
+  * The Configure page can no longer write PHP code into `config.php`.
+  * Deleting and editing check permissions.
+  * Export to task is a form action.
+* Logs save again. Edits record history and send notices again.
+* Attachments are saved.
+* New tickets no longer create a blank second ticket.
+* The chosen task and an empty deadline are kept.
+* The Application list is installed, and the report date ranges are correct.
+* Dates are in UTC and shown in the user's time zone.
+* Uninstall removes the lookup values, and the upgrade from 0.x was rewritten.
+
+#### 0.8
+
+* For Web2Project v3.x and v4.x.
+
+### Open Issues
+
+Report bugs and requests at [github.com/web2project/modules-helpdesk/issues](https://github.com/web2project/modules-helpdesk/issues).
+
+* The pages still use the older table layout rather than Bootstrap templates. This waits on Web2Project finding templates shipped inside a module ([#551](https://github.com/web2project/web2project/issues/551)).
+* Settings live in `modules/helpdesk/config.php`, so keep that file when you replace the module folder.
+* Ticket logs are stored in the `task_log` table with no task (`task_log_task = 0`).

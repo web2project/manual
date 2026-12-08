@@ -26,4 +26,9 @@ styling.txt
 module-building-guide.txt
 app-a-faq.txt
 app-b-add-on-modules.txt
+add-on-helpdesk.txt
+add-on-notebook.txt
+add-on-project-importer.txt
+add-on-todos.txt
+app-b-updating-modules.txt
 app-c-release-notes.txt
