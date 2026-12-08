@@ -11,11 +11,25 @@ This section lists what was removed and what to use instead, plus the other v5.0
 From your module's folder, these searches find the most common problems:
 
 {linenos=off}
-    grep -rnE "\b(db_[a-z_]+|w2Psession[A-Za-z]+|showtask(_pd|_pr)?|findchild(_pd|_pr)?|w2PgetUsername(FromID)?|getProjects|canTaskAccess)\s*\(" .
+    grep -rnE "\b(db_[a-z_]+|w2Psession[A-Za-z]+|getProjects|canTaskAccess)\s*\(" .
 
-    grep -rnE "\b(CAppUI|CDate|DBQuery|CTitleBlock|CTabBox_core|CInfoTabBox|CConfig|CPreferences|CustomFields|CW2pObject|Mail|w2Pacl|CTaskLog|CForumMessage|CFileFolder|CRole|CSysKey|CSysVal|CCalendar|CAdmin_User)\b" .
+    grep -rnE "\b(showtask|findchild)(_pd|_pr)?\s*\(" .
 
-    grep -rn "w2p_Core_\(Config\|Dispatcher\|Event\|EventQueue\|HookHandler\|Module\|Preferences\|Setup\|UpgradeManager\)\|w2p_API_iCalendar" .
+    grep -rnE "\bw2PgetUsername(FromID)?\s*\(" .
+
+    grep -rnE "\b(CAppUI|CDate|DBQuery|CTitleBlock|CTabBox_core|CInfoTabBox)\b" .
+
+    grep -rnE "\b(CConfig|CPreferences|CustomFields|CW2pObject|Mail|w2Pacl)\b" .
+
+    grep -rnE "\b(CTaskLog|CForumMessage|CFileFolder|CRole|CSysKey|CSysVal)\b" .
+
+    grep -rnE "\b(CCalendar|CAdmin_User)\b" .
+
+    grep -rn "w2p_Core_\(Config\|Dispatcher\|Event\|EventQueue\|HookHandler\)" .
+
+    grep -rn "w2p_Core_\(Module\|Preferences\|Setup\|UpgradeManager\)" .
+
+    grep -rn "w2p_API_iCalendar" .
 
     grep -rn '\$.ajax\|\$.post\|fetch(' .
 
@@ -198,9 +212,8 @@ The Custom Field Editor offers Companies, Projects, Tasks, Calendar (events), Co
 
 `bind()` still runs `htmlentities()` on posted values, but the value is decoded again before it is saved, so the database holds the text as typed. Since v5.0 `bind()` and `w2PHTMLDecode()` use the same flags, so apostrophes are no longer saved as `&#039;`; migration 075 cleans up rows saved that way. Escape every name, title or other user text when you print it:
 
-```
-echo htmlspecialchars($todo->todo_title, ENT_QUOTES, 'UTF-8');
-```
+{linenos=off}
+    echo htmlspecialchars($todo->todo_title, ENT_QUOTES, 'UTF-8');
 
 The core list and view helpers (`w2p_Output_HTMLHelper`, `w2p_Output_ListTable` and the view helper) now escape object names, owner names and project colours themselves. If your module put markup into a value that one of them prints, it now shows as text.
 
@@ -218,15 +231,14 @@ Don't put a request value into SQL by joining strings:
 
 When a save fails, the controller keeps the object in the session and the next edit page shows it again. Pass your page's own object to `$AppUI->restoreObject()`. It returns the held object only when it is the same class and id, so a failed save of one record is never shown, or saved again, on another record's form:
 
-```
-$obj = $AppUI->restoreObject($object);
-if ($obj) {
-    $object = $obj;
-    $object_id = $object->getId();
-} else {
-    $object->load($object_id);
-}
-```
+{linenos=off}
+    $obj = $AppUI->restoreObject($object);
+    if ($obj) {
+        $object = $obj;
+        $object_id = $object->getId();
+    } else {
+        $object->load($object_id);
+    }
 
 Called with no argument, it returns whatever is held, as before.
 

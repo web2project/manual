@@ -103,26 +103,26 @@ There are three layers of the system that all interact together: the **database*
 
 Every single request within web2project routes to a specific path/file/action combination. The general pattern is:
 
-```web2project/index.php?m={modulename}&a={action}&id={id}```
+{linenos=off}
+    web2project/index.php?m={modulename}&a={action}&id={id}
 
 where **{modulename}** is the directory, **{action}** is the file, and **{id}** is the specific item you're editing.
 
 In this section, we'll use the relatively simple Company to walk through the mechanics. This is a list of all the files within the module directory:
 
-```
-/companies/
-   addedit.php
-   companies.class.php
-   do_company_aed.php
-   index.html
-   index.php
-   view.php
-   vw_companies.php
-   vw_contacts.php
-   vw_depts.php
-   vw_projects.php
-   vw_users.php
-```
+{linenos=off}
+    /companies/
+       addedit.php
+       companies.class.php
+       do_company_aed.php
+       index.html
+       index.php
+       view.php
+       vw_companies.php
+       vw_contacts.php
+       vw_depts.php
+       vw_projects.php
+       vw_users.php
 
 **Note:** *Under no circumstances can you navigate to these files directly. All files are accessed through the central index.php which performs permissions check, logging, data validation, and a variety of other functions.*
 

@@ -6,7 +6,7 @@ Q & A gleaned from the [community discussions](https://github.com/orgs/web2proje
 
 Q> Which version of PHP do I need?
 
-Web2project v5.0 needs PHP 8.0 or later and is tested on PHP 8.3. PHP 7 and older are no longer supported. The full list of requirements is in [Server and Database Configuration](#server-configuration).
+Web2project v5.0 needs PHP 8.3 or later. PHP 7 and older are no longer supported. The full list of requirements is in [Server and Database Configuration](#server-configuration).
 
 Q> The Installer/Upgrader says I don't have GD Support. How do I add it?
 
