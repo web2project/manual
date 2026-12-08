@@ -11,7 +11,7 @@ Companies may have a tree of [Departments](#module-departments) associated with 
 ### Create a Company
 
 {width: "60%"}
-![Create a Company](images/companies/addedit.png)
+![Create a Company](images/companies/addedit-centred.png)
 
 To create a Company, choose "New Company" from the "New Item" menu at the top of any page, or select Companies in the sidebar and then the "New company" button.
 

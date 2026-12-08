@@ -165,7 +165,7 @@ For organizations which require extensive reporting or accountability – especi
 ### Costcode Management
 
 {width: "60%"}
-![The Billing Code Table](images/system-admin/billing_code.png)
+![The Billing Code Table](images/system-admin/billing_code-centred.png)
 
 Costcodes – called Billing Codes, Project Codes, etc by some organizations – are a simple method of allowing different users to track their time against specific types of tasks on individual task log entries. Some of this information can be used to track the type of work performed – such as administrative work versus development work – or even between different developers with differing billing rates. The [Billing Code Table](#billing-codes) in System Admin is where you set them up, and [Project Budgeting](https://docs.web2project.net/docs/project-budgeting.html) explains how they feed the budget figures.
 

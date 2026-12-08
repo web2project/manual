@@ -70,7 +70,7 @@ Q> If you believe your project has disappeared, check the Type, Company and Owne
 ## Create & Assign Tasks
 
 {width: "60%"}
-![The task form](images/tasks/addedit_1.png)
+![The task form](images/tasks/addedit_1-centred.png)
 
 Now that you have a Project, you can start creating Tasks. Within a Project, select "New Task" and you get a basic information screen with four tabs. Give the Task a name and visit the *Dates* tab to fill in Start and End dates and a Duration, and select “Human Resources” to assign individuals. Once you select “Save”, if *Notify Assignees of Task by Email* is ticked, email notifications are sent to the assignees other than the Task Owner. To understand the full scope of the Task fields and options, visit the [Tasks Module](#module-tasks) section.
 
@@ -87,7 +87,7 @@ This screen lists all of the users' assigned Tasks, including information on the
 ## Task Logs
 
 {width: "60%"}
-![Adding a task log](images/tasks/log.png)
+![Adding a task log](images/tasks/log-centred.png)
 
 To work on a Task, simply click the log icon to the left of the Task name. If you are actively working on the Task now, click on the "Start" button. Web2project will start counting up the minutes. Once you are done, click "Stop", fill in a summary, change the Progress if applicable, and click "update task". You will immediately see the task with a complete list of all its Task Logs.
 

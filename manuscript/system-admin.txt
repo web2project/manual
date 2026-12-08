@@ -45,7 +45,7 @@ The System Admin page is split into these sections:
 ## Applying System Updates
 
 {width: "60%"}
-![Apply System Updates](images/system-admin/upgrade.png)
+![Apply System Updates](images/system-admin/upgrade-centred.png)
 
 After you upgrade, *Apply System Updates* runs the database migrations that haven't been applied yet. It lists any SQL errors it hits; a clean upgrade reports none. See the [Installation Guide](#upgrade-instructions).
 

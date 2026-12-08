@@ -47,7 +47,7 @@ Totals the hours logged in the period for each company's projects, split by bill
 ### Project Statistics
 
 {width: "60%"}
-![Project Statistics](images/reports/project_statistics.png)
+![Project Statistics](images/reports/project_statistics-centred.png)
 
 For the selected project: task counts by status (complete, in progress, not started, past due), the hours worked by each task assignee, the project team, and the space used by the project's files. Tasks without an assignee are counted under "No Assignee". This report has no options.
 
@@ -64,7 +64,7 @@ Lists the tasks of the selected project, or of all projects, with their start an
 ### Task Log with Cost Codes
 
 {width: "60%"}
-![Task Log with Cost Codes](images/reports/task_log_cost_codes.png)
+![Task Log with Cost Codes](images/reports/task_log_cost_codes-centred.png)
 
 Lists the task logs in the period with their creator, hours, description and billing code, and totals them. Options: **Company**, **User** (or all users), **Log All** to ignore the period, and **Ignore 0 hours**.
 
