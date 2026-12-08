@@ -19,8 +19,8 @@ Before a new User can log in, they must be assigned a Role in the User Administr
 
 ### Assign Roles
 
-{float=right}
-![A user's Roles tab](images/users/roles.png)
+{width: "60%"}
+![A user's Roles tab](images/users/roles-centred.png)
 
 To let the User log in for the first time, he must be assigned a Role, either on the new user form or on the Roles tab of the User's page. The four base roles at installation are Administrator, Project worker, Guest, and Anonymous and grant progressively more and more restrictive permissions.
 

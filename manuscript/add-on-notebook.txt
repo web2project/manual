@@ -38,7 +38,7 @@ The list shows the newest notes first, with these columns:
 
 #### Adding and Editing a Note
 
-{float=right}
+{width: "60%"}
 ![Notebook Add/Edit](images/notebook/addedit.png)
 
 Click "New Note" on the Notebook list, or "Add Note" on a company's, project's or task's Notes tab. A note started from a Notes tab is filed there.
