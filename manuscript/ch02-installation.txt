@@ -53,7 +53,6 @@ W> If you run into any problems, we recommend that you resolve the issue and the
 ## Upgrade Instructions {#upgrade-instructions}
 
 {float=right}
-{float=right}
 ![Apply System Updates](images/system-admin/upgrade.png)
 
 1. Back up your database and `files` folder. You can never have too many backups.

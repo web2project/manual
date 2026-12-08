@@ -1,6 +1,6 @@
 # Appendix C: Release Notes {#release-notes}
 
-## v5.0.1 Release Notes {#release-notes-5.0.1}
+## v5.0.1 Release Notes {#release-notes-5-0-1}
 
 **Release Date:** 3 December 2026
 
@@ -41,9 +41,9 @@ For more information, support, or to discuss upcoming features, please visit [Di
 ### Open/Known Issues
 
 * Uploaded files are still stored inside the web root. On nginx, or on Apache with `AllowOverride None`, `files/` must be blocked in the server configuration ([#394](https://github.com/web2project/web2project/issues/394)). See [Security Notes](#security-notes).
-* The other known issues listed for [v5.0.0](#release-notes-5.0.0) still apply; several are planned for v5.1.0.
+* The other known issues listed for [v5.0.0](#release-notes-5-0-0) still apply; several are planned for v5.1.0.
 
-## v5.0.0 Release Notes {#release-notes-5.0.0}
+## v5.0.0 Release Notes {#release-notes-5-0-0}
 
 **Release Date:** 23 November 2026
 
@@ -180,7 +180,7 @@ I> * See [Upgrading to v5.0](#installation) and [Updating Add On Modules for v5.
 
 ### Open/Known Issues
 
-* Uploaded files are stored inside the web root and protected only by an Apache 2.2-style `.htaccess` ([#394](https://github.com/web2project/web2project/issues/394), [#395](https://github.com/web2project/web2project/issues/395)). See [Security Notes](#security-notes). [v5.0.1](#release-notes-5.0.1) makes the `.htaccess` files work on Apache 2.4.
+* Uploaded files are stored inside the web root and protected only by an Apache 2.2-style `.htaccess` ([#394](https://github.com/web2project/web2project/issues/394), [#395](https://github.com/web2project/web2project/issues/395)). See [Security Notes](#security-notes). [v5.0.1](#release-notes-5-0-1) makes the `.htaccess` files work on Apache 2.4.
 * [#535](https://github.com/web2project/web2project/issues/535) / [#536](https://github.com/web2project/web2project/issues/536) Converted dotProject sites lack some module rows and keep dotProject column types
 * [#538](https://github.com/web2project/web2project/issues/538) `updateLogin()` logs "Undefined array key" warnings on every user save; [#555](https://github.com/web2project/web2project/issues/555) PHP 8.2 dynamic property deprecations remain in a few classes
 * [#478](https://github.com/web2project/web2project/issues/478) A save refused for lack of permission shows an empty error message
@@ -190,7 +190,7 @@ I> * See [Upgrading to v5.0](#installation) and [Updating Add On Modules for v5.
 
 ## v5.0.0-rc1 Release Notes {#release-notes-rc1}
 
-W> **Deprecated:** v5.0.0-rc1 was a release candidate and is no longer supported. The official release is **web2project v5.0.0** (23 November 2026), which includes everything below. See the [v5.0.0 Release Notes](#release-notes-5.0.0) and install v5.0.0 instead.
+W> **Deprecated:** v5.0.0-rc1 was a release candidate and is no longer supported. The official release is **web2project v5.0.0** (23 November 2026), which includes everything below. See the [v5.0.0 Release Notes](#release-notes-5-0-0) and install v5.0.0 instead.
 
 **Release Date:** 16 October 2026
 
@@ -317,7 +317,7 @@ I> The primary goals of this release were a new Bootstrap 5.3 interface, the rem
 
 ## v5.0.0-rc2 Release Notes {#release-notes-rc2}
 
-W> **Deprecated:** v5.0.0-rc2 was a release candidate and is no longer supported. The official release is **web2project v5.0.0** (23 November 2026), which includes everything below. See the [v5.0.0 Release Notes](#release-notes-5.0.0) and install v5.0.0 instead.
+W> **Deprecated:** v5.0.0-rc2 was a release candidate and is no longer supported. The official release is **web2project v5.0.0** (23 November 2026), which includes everything below. See the [v5.0.0 Release Notes](#release-notes-5-0-0) and install v5.0.0 instead.
 
 **Release Date:** 23 October 2026
 
@@ -415,7 +415,7 @@ I> The primary goals of this release were security hardening (CSRF tokens on eve
 
 ## v5.0.0-rc3 Release Notes {#release-notes-rc3}
 
-W> **Deprecated:** v5.0.0-rc3 was a release candidate and is no longer supported. The official release is **web2project v5.0.0** (23 November 2026), which includes everything below. See the [v5.0.0 Release Notes](#release-notes-5.0.0) and install v5.0.0 instead.
+W> **Deprecated:** v5.0.0-rc3 was a release candidate and is no longer supported. The official release is **web2project v5.0.0** (23 November 2026), which includes everything below. See the [v5.0.0 Release Notes](#release-notes-5-0-0) and install v5.0.0 instead.
 
 **Release Date:** 7 November 2026
 
