@@ -28,15 +28,15 @@ The buttons at the top add a new contact, project or, when the Departments modul
 
 Below the details are the tabs. The tabs that appear depend on which modules are active and on your permissions:
 
-Tab | Shows
------ | -----
-Active Projects | The company's active projects: priority (P), Name, Owner, Started, End and Status
-Archived Projects | The company's inactive projects, with the same columns
-Departments | The company's departments and the number of users in each, when the Departments module is active
-Users | The users who belong to the company: Username, Name and Type
-Contacts | The company's contacts: Name, Job Title, Email, Phone and Department
-Events | Events attached to the company: Starting Time, Ending Time, Type and Name
-Files | The files of the company's projects and tasks, with the same columns and links as the [Files](#module-files) list
+| Tab | Shows |
+| --- | --- |
+| Active Projects | The company's active projects: priority (P), Name, Owner, Started, End and Status |
+| Archived Projects | The company's inactive projects, with the same columns |
+| Departments | The company's departments and the number of users in each, when the Departments module is active |
+| Users | The users who belong to the company: Username, Name and Type |
+| Contacts | The company's contacts: Name, Job Title, Email, Phone and Department |
+| Events | Events attached to the company: Starting Time, Ending Time, Type and Name |
+| Files | The files of the company's projects and tasks, with the same columns and links as the [Files](#module-files) list |
 
 ### List Companies
 

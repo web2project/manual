@@ -12,8 +12,11 @@ From your module's folder, these searches find the most common problems:
 
 {linenos=off}
     grep -rnE "\b(db_[a-z_]+|w2Psession[A-Za-z]+|showtask(_pd|_pr)?|findchild(_pd|_pr)?|w2PgetUsername(FromID)?|getProjects|canTaskAccess)\s*\(" .
+
     grep -rnE "\b(CAppUI|CDate|DBQuery|CTitleBlock|CTabBox_core|CInfoTabBox|CConfig|CPreferences|CustomFields|CW2pObject|Mail|w2Pacl|CTaskLog|CForumMessage|CFileFolder|CRole|CSysKey|CSysVal|CCalendar|CAdmin_User)\b" .
+
     grep -rn "w2p_Core_\(Config\|Dispatcher\|Event\|EventQueue\|HookHandler\|Module\|Preferences\|Setup\|UpgradeManager\)\|w2p_API_iCalendar" .
+
     grep -rn '\$.ajax\|\$.post\|fetch(' .
 
 Then replace each match using the tables below.
@@ -22,42 +25,42 @@ Then replace each match using the tables below.
 
 The file `classes/deprecated.class.php` held 37 aliases that extended the current classes. Use the class on the right.
 
-Removed | Use instead
------ | -----
-CAppUI | w2p_Core_CAppUI
-CDate | w2p_Utilities_Date
-DBQuery | w2p_Database_Query
-CTitleBlock, CTitleBlock_core | w2p_Theme_TitleBlock
-CTabBox_core | w2p_Theme_TabBox
-CInfoTabBox | w2p_Theme_InfoTabBox
-CMonthCalendar | w2p_Output_MonthCalendar
-CConfig, w2p_Core_Config | w2p_System_Config
-CPreferences, w2p_Core_Preferences | w2p_System_Preferences
-CustomFields | w2p_Core_CustomFields
-CW2pObject | w2p_Core_BaseObject
-Mail | w2p_Utilities_Mail
-w2Pacl | w2p_Extensions_Permissions
-w2PajaxResponse | w2p_Extensions_AjaxResponse
-w2p_Core_Dispatcher | w2p_System_Dispatcher
-w2p_Core_Event | w2p_System_Event
-w2p_Core_EventQueue | w2p_System_EventQueue
-w2p_Core_HookHandler | w2p_System_HookHandler
-w2p_Core_Module | w2p_System_Module
-w2p_Core_Setup | w2p_System_Setup
-w2p_Core_UpgradeManager | w2p_System_UpgradeManager
-w2p_API_iCalendar | w2p_Output_iCalendar
-CAdmin_User | CUser
-CCalendar | CEvent
-CFileFolder | CFile_Folder
-CForumMessage | CForum_Message
-CTaskLog | CTask_Log
-CProjectDesignerOptions | CProjectDesigner
-CRole | CSystem_Role
-CSysKey | CSystem_SysKey
-CSysVal | CSystem_SysVal
-bcode | CSystem_Bcode
-budgets | CSystem_Budget
-smartsearch | CSmartSearch
+| Removed | Use instead |
+| --- | --- |
+| CAppUI | w2p_Core_CAppUI |
+| CDate | w2p_Utilities_Date |
+| DBQuery | w2p_Database_Query |
+| CTitleBlock, CTitleBlock_core | w2p_Theme_TitleBlock |
+| CTabBox_core | w2p_Theme_TabBox |
+| CInfoTabBox | w2p_Theme_InfoTabBox |
+| CMonthCalendar | w2p_Output_MonthCalendar |
+| CConfig, w2p_Core_Config | w2p_System_Config |
+| CPreferences, w2p_Core_Preferences | w2p_System_Preferences |
+| CustomFields | w2p_Core_CustomFields |
+| CW2pObject | w2p_Core_BaseObject |
+| Mail | w2p_Utilities_Mail |
+| w2Pacl | w2p_Extensions_Permissions |
+| w2PajaxResponse | w2p_Extensions_AjaxResponse |
+| w2p_Core_Dispatcher | w2p_System_Dispatcher |
+| w2p_Core_Event | w2p_System_Event |
+| w2p_Core_EventQueue | w2p_System_EventQueue |
+| w2p_Core_HookHandler | w2p_System_HookHandler |
+| w2p_Core_Module | w2p_System_Module |
+| w2p_Core_Setup | w2p_System_Setup |
+| w2p_Core_UpgradeManager | w2p_System_UpgradeManager |
+| w2p_API_iCalendar | w2p_Output_iCalendar |
+| CAdmin_User | CUser |
+| CCalendar | CEvent |
+| CFileFolder | CFile_Folder |
+| CForumMessage | CForum_Message |
+| CTaskLog | CTask_Log |
+| CProjectDesignerOptions | CProjectDesigner |
+| CRole | CSystem_Role |
+| CSysKey | CSystem_SysKey |
+| CSysVal | CSystem_SysVal |
+| bcode | CSystem_Bcode |
+| budgets | CSystem_Budget |
+| smartsearch | CSmartSearch |
 
 If your `setup.php` names a removed class in `$config['mod_main_class']` or `$config['mod_setup_class']`, update it there too.
 
@@ -74,56 +77,56 @@ The file `includes/deprecated_functions.php` held 66 functions. Use the replacem
     $connection->exec($sql);
     $id = $connection->insert_id();
 
-Removed | Use instead
------ | -----
-db_connect() | `$connection->connect()`
-db_error(), db_errno() | `$connection->error()`, `$connection->errno()`
-db_exec() | `$connection->exec()`
-db_insert_id() | `$connection->insert_id()`
-db_free_result(), db_num_rows() | `$connection->free_result()`, `$connection->num_rows()`
-db_fetch_row(), db_fetch_assoc(), db_fetch_array(), db_fetch_object() | `$connection->fetch_row()`, `->fetch_assoc()`, `->fetch_array()`, `->fetch_object()`
-db_escape() | `$connection->escape()`
-db_version() | `$connection->version()`
-db_unix2dateTime(), db_dateTime2unix() | `$connection->unix2dateTime()`, `->dateTime2unix()`
+| Removed | Use instead |
+| --- | --- |
+| db_connect() | `$connection->connect()` |
+| db_error(), db_errno() | `$connection->error()`, `$connection->errno()` |
+| db_exec() | `$connection->exec()` |
+| db_insert_id() | `$connection->insert_id()` |
+| db_free_result(), db_num_rows() | `$connection->free_result()`, `$connection->num_rows()` |
+| db_fetch_row(), db_fetch_assoc(), db_fetch_array(), db_fetch_object() | `$connection->fetch_row()`, `->fetch_assoc()`, `->fetch_array()`, `->fetch_object()` |
+| db_escape() | `$connection->escape()` |
+| db_version() | `$connection->version()` |
+| db_unix2dateTime(), db_dateTime2unix() | `$connection->unix2dateTime()`, `->dateTime2unix()` |
 
 Better still, build queries with `w2p_Database_Query` inside your module's class, as the [Module Building Guide](#module-building-guide) recommends.
 
 #### Sessions
 
-Removed | Use instead
------ | -----
-w2PsessionStart(), w2PsessionRead(), w2PsessionWrite(), w2PsessionDestroy(), w2PsessionGC(), w2PsessionConvertTime() | the matching method on `w2p_System_Session` (`start()`, `read()`, `write()`, `destroy()`, `gc()`, `convertTime()`)
-w2PsessionOpen(), w2PsessionClose() | none needed
+| Removed | Use instead |
+| --- | --- |
+| w2PsessionStart(), w2PsessionRead(), w2PsessionWrite(), w2PsessionDestroy(), w2PsessionGC(), w2PsessionConvertTime() | the matching method on `w2p_System_Session` (`start()`, `read()`, `write()`, `destroy()`, `gc()`, `convertTime()`) |
+| w2PsessionOpen(), w2PsessionClose() | none needed |
 
 #### Projects, tasks and users
 
-Removed | Use instead
------ | -----
-showtask(), showtask_pd(), showtask_pr() | showtask_new()
-findchild(), findchild_pd(), findchild_pr() | findchild_new()
-constructTaskTree(), constructTaskTree_pd() | buildTaskTree()
-getStructuredProjects() | `CProject->getStructuredProjects()`
-getProjects() | `CProject->getProjects()`
-canTaskAccess() | `CTask->canAccess()`
-get_dependencies_pd() | `CTask->getDependencyList()`
-taskstyle_pd() | w2pFindTaskComplete()
-w2PgetUsername() | `CContact::getContactByUsername()`
-w2PgetUsernameFromID() | `CContact::getContactByUserid()`
-makePass() | `w2p_Authenticators_SQL->createNewPassword()`
+| Removed | Use instead |
+| --- | --- |
+| showtask(), showtask_pd(), showtask_pr() | showtask_new() |
+| findchild(), findchild_pd(), findchild_pr() | findchild_new() |
+| constructTaskTree(), constructTaskTree_pd() | buildTaskTree() |
+| getStructuredProjects() | `CProject->getStructuredProjects()` |
+| getProjects() | `CProject->getProjects()` |
+| canTaskAccess() | `CTask->canAccess()` |
+| get_dependencies_pd() | `CTask->getDependencyList()` |
+| taskstyle_pd() | w2pFindTaskComplete() |
+| w2PgetUsername() | `CContact::getContactByUsername()` |
+| w2PgetUsernameFromID() | `CContact::getContactByUserid()` |
+| makePass() | `w2p_Authenticators_SQL->createNewPassword()` |
 
 #### Display and helpers
 
-Removed | Use instead
------ | -----
-buildHeaderNavigation() | `$AppUI->getTheme()->buildHeaderNavigation()`
-styleRenderBoxTop(), styleRenderBoxBottom() | `$AppUI->getTheme()->styleRenderBoxTop()`, `->styleRenderBoxBottom()`
-w2PgetCleanParam() | w2PgetParam()
-smart_slice() | dumb_slice()
-getSpaces() | str_repeat()
-remove_invalid() | array_filter()
-atoi() | an `(int)` cast
-w2PcheckCharset() | none; the system is always UTF-8
-strJpGraph() | none
+| Removed | Use instead |
+| --- | --- |
+| buildHeaderNavigation() | `$AppUI->getTheme()->buildHeaderNavigation()` |
+| styleRenderBoxTop(), styleRenderBoxBottom() | `$AppUI->getTheme()->styleRenderBoxTop()`, `->styleRenderBoxBottom()` |
+| w2PgetCleanParam() | w2PgetParam() |
+| smart_slice() | dumb_slice() |
+| getSpaces() | str_repeat() |
+| remove_invalid() | array_filter() |
+| atoi() | an `(int)` cast |
+| w2PcheckCharset() | none; the system is always UTF-8 |
+| strJpGraph() | none |
 
 #### Removed with no replacement
 

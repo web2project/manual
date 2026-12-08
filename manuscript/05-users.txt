@@ -53,14 +53,14 @@ User Admin has four tabs: Active Users, Inactive Users, User Log and Active Sess
 
 The Active Users tab lists the Users who have a Role. By default the columns are:
 
-Field | Description
------ | -----
-Icons | Edit the user, or open their permissions
-Login History | Online (with hours logged in and idle), Offline, or Never Visited
-Real Name | The User's name, with an e-mail link
-Login Name | The User's login
-Company | The User's company
-Department | The User's department
+| Field | Description |
+| --- | --- |
+| Icons | Edit the user, or open their permissions |
+| Login History | Online (with hours logged in and idle), Offline, or Never Visited |
+| Real Name | The User's name, with an e-mail link |
+| Login Name | The User's login |
+| Company | The User's company |
+| Department | The User's department |
 
 #### Inactive Users
 

@@ -25,12 +25,12 @@ The installer's first step checks the PHP version, `file_uploads`, each of these
 
 ## Files and folders {#files-and-folders}
 
-Folder | Needs to be writable by the web server | Why
------ | ----- | -----
-`includes/` | during installation only | the installer writes `includes/config.php`
-`files/` | always | uploaded files, one folder per project
-`files/temp/` | always | temporary files
-`locales/` | only while translating | the Translation Management editor saves here
+| Folder | Needs to be writable by the web server | Why |
+| --- | --- | --- |
+| `includes/` | during installation only | the installer writes `includes/config.php` |
+| `files/` | always | uploaded files, one folder per project |
+| `files/temp/` | always | temporary files |
+| `locales/` | only while translating | the Translation Management editor saves here |
 
 After installing, you can make `includes/` read-only again.
 

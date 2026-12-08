@@ -63,11 +63,11 @@ The third is the task reminder. When *Send Task Reminders* is on (System Admin â
 
 Select Tasks from the navigation to see the Tasks list. There are a number of filters at the top of the page.
 
-Filter | Description
------ | -----
-User | View the tasks for a single user, if you can see other users
-Company | View tasks for all companies or for one company
-Task Filter | My Tasks, My Unfinished Tasks, All Unfinished Tasks, My Projects, All Tasks for my Company, All Tasks (unassigned), All Tasks That I Am Owner, All Tasks I Have Created, or All Tasks
+| Filter | Description |
+| --- | --- |
+| User | View the tasks for a single user, if you can see other users |
+| Company | View tasks for all companies or for one company |
+| Task Filter | My Tasks, My Unfinished Tasks, All Unfinished Tasks, My Projects, All Tasks for my Company, All Tasks (unassigned), All Tasks That I Am Owner, All Tasks I Have Created, or All Tasks |
 
 The links above the list lead to:
 
@@ -78,18 +78,18 @@ The links above the list lead to:
 
 The tasks are grouped under their projects, with subtasks indented below their parents. By default the list has these columns:
 
-Field | Description
------ | -----
-Edit, Pin and Log icons | Edit the task, pin it to your pinned list, or add a task log
-Percent | How complete the task is
-P | The task's priority
-U | Your own priority for the task
-Task Name | Click to view the task
-Owner | The task owner
-Assignees | Who is assigned
-Start Date | When it starts
-Duration | How long it will last
-Finish Date | When it is due
+| Field | Description |
+| --- | --- |
+| Edit, Pin and Log icons | Edit the task, pin it to your pinned list, or add a task log |
+| Percent | How complete the task is |
+| P | The task's priority |
+| U | Your own priority for the task |
+| Task Name | Click to view the task |
+| Owner | The task owner |
+| Assignees | Who is assigned |
+| Start Date | When it starts |
+| Duration | How long it will last |
+| Finish Date | When it is due |
 
 Each row is colour-coded by its dates and progress. The key below the list shows the colours:
 
@@ -118,14 +118,14 @@ The top of the page has these sections:
 
 Below that are the tabs:
 
-Tab | Description
------ | -----
-Task Logs | The task's logs, with hours, cost code and comments
-Log | Add a new task log. When you edit a log, this tab is called Edit Log
-Child Tasks | The subtasks, when the task has any
-Files | The task's files (see the [Files Module](#module-files))
-Links | The task's links (see the [Links Module](#module-links))
-Other resources | The resources assigned to the task, when the Resources module is active (see the [Resources Module](#module-resources))
+| Tab | Description |
+| --- | --- |
+| Task Logs | The task's logs, with hours, cost code and comments |
+| Log | Add a new task log. When you edit a log, this tab is called Edit Log |
+| Child Tasks | The subtasks, when the task has any |
+| Files | The task's files (see the [Files Module](#module-files)) |
+| Links | The task's links (see the [Links Module](#module-links)) |
+| Other resources | The resources assigned to the task, when the Resources module is active (see the [Resources Module](#module-resources)) |
 
 ### Gantt Charts
 

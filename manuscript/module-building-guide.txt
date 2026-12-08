@@ -19,20 +19,20 @@ To see this guide in action, check out the [Todo Module](https://github.com/web2
 
 Building a web2project module requires a handful of key files in a specific structure. Each of which serve a key purpose in the operation of the system. For a module called ToDos - [available from Github](https://github.com/web2project/modules-todos) - we would have the following file structure (filenames are case sensitive):
 
-Filename  | Status | Description | Notes
------ |:-----:| ----- | -----
-/todos/                                 | required | folder | Base folder of the module
-/todos/README.md                        | required | [Module Details](https://docs.web2project.net/docs/readme-reqs.html) | Information about the module, its release history, etc
-/todos/setup.php                        | required | [Setup Instructions](https://docs.web2project.net/docs/setup.html) | Contains and executes the install/uninstall logic
-/todos/todos.class.php                  | required | [Primary Model](https://docs.web2project.net/docs/core-class.html) | Defines all the business logic and CRUD operations for the module
-/todos/index.php                        | required | [List View](https://docs.web2project.net/docs/views.html) | Normally shows a list of any top-level items
-/todos/index.js                         | optional |  | Javascript that gets included in the Index layout
-/todos/addedit.php                      | optional | [Add/Edit View](https://docs.web2project.net/docs/views.html) | View that provides a form to add or edit the item
-/todos/addedit.js                       | optional |  | Javascript that gets included in the Add/Edit layout
-/todos/view.php                         | optional | [Item View](https://docs.web2project.net/docs/views.html) | View that provides a page to view the item
-/todos/view.js                          | optional |  | Javascript that gets included in the view layout
-/todos/do_todos_aed.php                 | optional | [Primary Controller](https://docs.web2project.net/docs/primary-controller.html) | Acts as the Controller/Dispatcher for most of the primary actions
-/todos/companies_tab.view.todolist.php  | optional | [Subview](https://docs.web2project.net/docs/subviews.html) | Provides a embedded tab subview on the Company View page
+| Filename  | Status | Description | Notes |
+| --- | :---: | --- | --- |
+| /todos/                                 | required | folder | Base folder of the module |
+| /todos/README.md                        | required | [Module Details](https://docs.web2project.net/docs/readme-reqs.html) | Information about the module, its release history, etc |
+| /todos/setup.php                        | required | [Setup Instructions](https://docs.web2project.net/docs/setup.html) | Contains and executes the install/uninstall logic |
+| /todos/todos.class.php                  | required | [Primary Model](https://docs.web2project.net/docs/core-class.html) | Defines all the business logic and CRUD operations for the module |
+| /todos/index.php                        | required | [List View](https://docs.web2project.net/docs/views.html) | Normally shows a list of any top-level items |
+| /todos/index.js                         | optional |  | Javascript that gets included in the Index layout |
+| /todos/addedit.php                      | optional | [Add/Edit View](https://docs.web2project.net/docs/views.html) | View that provides a form to add or edit the item |
+| /todos/addedit.js                       | optional |  | Javascript that gets included in the Add/Edit layout |
+| /todos/view.php                         | optional | [Item View](https://docs.web2project.net/docs/views.html) | View that provides a page to view the item |
+| /todos/view.js                          | optional |  | Javascript that gets included in the view layout |
+| /todos/do_todos_aed.php                 | optional | [Primary Controller](https://docs.web2project.net/docs/primary-controller.html) | Acts as the Controller/Dispatcher for most of the primary actions |
+| /todos/companies_tab.view.todolist.php  | optional | [Subview](https://docs.web2project.net/docs/subviews.html) | Provides a embedded tab subview on the Company View page |
 
 ## Naming Conventions
 
@@ -63,17 +63,17 @@ There are three layers of the system that all interact together: the **database*
 * Fields which are enumerated types MUST have names which are easily converted to their System Lookup Values - ex: company_type -> CompanyType, project_status -> ProjectStatus, task_priority -> TaskPriority;
 * Data types SHOULD be reflected via column name suffixes as described here:
 
-Suffix  | Example | Description
------ | ----- | -----
-_budget | project_actual_budget | This is a simple text field displayed with the user's preferred currency symbol. For rendering, it will always appear in the users' preferred currency format.
-_date | project_start_date, project_end_date | This is a simple text field displayed with a date picker for editing purposes. For rendering, it will always appear in the users' preferred short date format. It is not timezone sensitive aware and should not have user or system timezones applied.
-_datetime | (not used in the core system) | This is a simple text field displayed with both a date and time picker for editing purposes. It is timezone aware and is stored in the database in UTC. For rendering, it will always appear in the users' preferred long date format transformed according to their specified timezone.
-_description | company_description, project_description | This is always a datatype of 'text' and displayed in a textarea for editing purposes. For rendering, it automatically keeps all linebreaks and makes any urls clickable.
-_email | company_email, contact_email | This is a simple text field. For rendering, it is automatically made clickable with a mailto link.
-(module names) | project_company, task_project, link_project | This is the most complex datatype currently in the system. It is usually displayed as a dropdown for editing purposes but may be handled via other means. For rendering purposes, it uses the specific suffix - company, project, department, task, user, etc - to lookup that object's name and link to it directly.
-_name | company_name, project_name, task_name | This is a simple text field. For rendering, it is made clickable to view the named object.
-_percent | (none currently in the system) | This is usually calculated automatically by the system. Where it is editable, it will be a dropdown populated by integers ranging from 0 to 100. For rendering, a percent sign is added.
-_url | task_related_url, project_url | This is a simple text field with a 'test' link button for editing purposes. For rendering, it is automatically made clickable.
+| Suffix  | Example | Description |
+| --- | --- | --- |
+| _budget | project_actual_budget | This is a simple text field displayed with the user's preferred currency symbol. For rendering, it will always appear in the users' preferred currency format. |
+| _date | project_start_date, project_end_date | This is a simple text field displayed with a date picker for editing purposes. For rendering, it will always appear in the users' preferred short date format. It is not timezone sensitive aware and should not have user or system timezones applied. |
+| _datetime | (not used in the core system) | This is a simple text field displayed with both a date and time picker for editing purposes. It is timezone aware and is stored in the database in UTC. For rendering, it will always appear in the users' preferred long date format transformed according to their specified timezone. |
+| _description | company_description, project_description | This is always a datatype of 'text' and displayed in a textarea for editing purposes. For rendering, it automatically keeps all linebreaks and makes any urls clickable. |
+| _email | company_email, contact_email | This is a simple text field. For rendering, it is automatically made clickable with a mailto link. |
+| (module names) | project_company, task_project, link_project | This is the most complex datatype currently in the system. It is usually displayed as a dropdown for editing purposes but may be handled via other means. For rendering purposes, it uses the specific suffix - company, project, department, task, user, etc - to lookup that object's name and link to it directly. |
+| _name | company_name, project_name, task_name | This is a simple text field. For rendering, it is made clickable to view the named object. |
+| _percent | (none currently in the system) | This is usually calculated automatically by the system. Where it is editable, it will be a dropdown populated by integers ranging from 0 to 100. For rendering, a percent sign is added. |
+| _url | task_related_url, project_url | This is a simple text field with a 'test' link button for editing purposes. For rendering, it is automatically made clickable. |
 
 ### Module Class(es)
 
@@ -128,18 +128,18 @@ In this section, we'll use the relatively simple Company to walk through the mec
 
 **Note:** *For all intents and purposes, web2project/index.php?m=companies and web2project/?m=companies are the same Url most of the time. When a specific file is not specified (as in the second Url), the webserver itself will insert what it understands to be the default file which is index.php the vast majority of the time. Therefore index.php is excluded from all of the urls below.*
 
-Url  | Maps to | Description
------ | ----- | -----
-?m=companies | companies/index.php | Usually the default list screen of the module
-?m=companies&a=addedit | companies/addedit.php | Screen to create a new CCompany resource
-?m=companies&a=addedit&company_id={n} | companies/addedit.php | View to edit a CCompany resource, identified by the id
-?m=companies&dosql=do_company_aed | companies/do_company_aed.php | The controller which receives the POST from the ?m=companies&a=addedit form
-?m=companies&a=view&company_id={n} | companies/view.php | Screen to view a CCompany resource, identified by the id;
-*not directly addressable* | vw_companies.php | included by other files
-*not directly addressable* | vw_contacts.php | included by other files
-*not directly addressable* | vw_depts.php | included by other files
-*not directly addressable* | vw_projects.php | included by other files
-*not directly addressable* | vw_users.php | included by other files
+| Url  | Maps to | Description |
+| --- | --- | --- |
+| ?m=companies | companies/index.php | Usually the default list screen of the module |
+| ?m=companies&a=addedit | companies/addedit.php | Screen to create a new CCompany resource |
+| ?m=companies&a=addedit&company_id={n} | companies/addedit.php | View to edit a CCompany resource, identified by the id |
+| ?m=companies&dosql=do_company_aed | companies/do_company_aed.php | The controller which receives the POST from the ?m=companies&a=addedit form |
+| ?m=companies&a=view&company_id={n} | companies/view.php | Screen to view a CCompany resource, identified by the id; |
+| *not directly addressable* | vw_companies.php | included by other files |
+| *not directly addressable* | vw_contacts.php | included by other files |
+| *not directly addressable* | vw_depts.php | included by other files |
+| *not directly addressable* | vw_projects.php | included by other files |
+| *not directly addressable* | vw_users.php | included by other files |
 
 ### Class Structure
 
