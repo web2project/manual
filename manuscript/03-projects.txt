@@ -4,7 +4,7 @@ The entire purpose of web2project is to provide a single place where a team can 
 
 ### Creating a Project
 
-{float=right}
+{width: "60%"}
 ![Edit a Project](images/projects/addedit.png)
 
 Select "Projects" in the navigation and then "New Project", or choose "New Project" from the "New Item" menu at the top of any page.

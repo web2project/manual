@@ -25,7 +25,7 @@ By default the list has these columns:
 
 ### Links Add/Edit (Links addedit)
 
-{float=right}
+{width: "60%"}
 ![Links Add/Edit](images/links/addedit.png)
 
 To add a new link, choose "New Link" from the "New Item" menu, or use the "New link" button on the Links list or on a task's page.

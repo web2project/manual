@@ -24,7 +24,7 @@ More detail on each of these is in [Server and Database Configuration](#server-c
 {width: "60%"}
 ![Installer step 2: database settings](images/installer/database.png)
 
-{float=right}
+{width: "60%"}
 ![Installer step 3: finished](images/installer/finished.png)
 
 1. Download the latest release from [GitHub](https://github.com/web2project/web2project/releases) and uncompress it.

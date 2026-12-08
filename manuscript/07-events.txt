@@ -53,7 +53,7 @@ How-to use this page:
 On this interface the user will be able to see what is going on, on a given date as well as the Tasks and Events set for that date considering the available filters.
 You will find two tabs, one with the Tasks to be done on that date and another with the Events set for that date.
 
-{float=right}
+{width: "60%"}
 ![Day View: the Tasks tab](images/events/today_tasks.png)
 
 The day view is probably one of the most detailed views in the calendar. By default it will list events you have scheduled for that day in 15 minute time intervals.

@@ -19,7 +19,7 @@ The form has the company's **Name**, **Email**, **Phone1**, **Phone2** and **Fax
 
 ### View a Company
 
-{float=right}
+{width: "60%"}
 ![View a Company](images/companies/view.png)
 
 Clicking a company's name opens its page. The top of the page shows the company's details: name, owner, email, phones, fax, address, URL, type, description and custom fields.
