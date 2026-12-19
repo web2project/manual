@@ -16,6 +16,7 @@ The System Admin page is split into these sections:
 * System Configuration
 * Reminders that need your attention: *Set the Admin Email Address* while it is still the default, *Apply System Updates* when database updates are waiting, *Select a Timezone* when the server time zone isn't set, and *Upgrade Available!* when a newer release is out
 * From v5.1, the update check's result: when the last check completed, that checks are turned off, or that a newer version is out, with a link to its release notes and a warning when it fixes security problems
+* From v5.1, how many event queue entries are dead, when any are; see [Event Queue](#event-queue)
 * From v5.1, a warning when the uploaded files in `files/` can be downloaded without logging in; see [Server and Database Configuration](#files-and-folders)
 
 **Preferences**
@@ -38,6 +39,7 @@ The System Admin page is split into these sections:
 * User Roles
 * Users Permissions Information
 * PHP Info
+* From v5.1, Event Queue
 
 **Budgeting Setup** (only when *Display Budget Information* is on)
 
@@ -264,6 +266,14 @@ Once this is in place, all requests to http://domainname.com/web2project/ become
 Web2project sends emails for a variety of reasons including task notifications, tasklog updates, event notifications, etc. Regardless of your host operating system, you have the options of sending via the default email transport defined in your php.ini – called “PHP Default” – or sending through a separate SMTP host. If the PHP default is available to you, it is unlikely that additional configuration will be necessary. If you use the SMTP host, you can specify additional login credentials for web2project to use and authenticate against, and choose TLS or SSL under *SMTP Secure*.
 
 If you turn on *Queue Email for later sending*, messages wait in the event queue until `queuescanner.php` runs, so you need the cron job described in [Scheduled tasks](#scheduled-tasks). Task reminders always need it.
+
+## Event Queue (v5.1) {#event-queue}
+
+The event queue holds work that runs later: queued e-mail, task reminders and Add On modules' scheduled jobs. `queuescanner.php` (from cron) or the session clean-up runs whatever is due. From v5.1, an entry whose run fails waits longer before each new try, and after eight failed runs, or at once when the code it calls no longer exists (a removed Add On module, say), it is marked dead and no longer runs.
+
+*Event Queue*, under Administration, lists the dead entries: when each was due, its module and type, the code it calls, how many runs failed and the last error. What an entry holds, such as a queued message, is never shown. *Retry* puts an entry back in the queue to run at the next scan, with its failure count reset; *Delete* removes it after you confirm. When any entries are dead, System Status shows how many, with a link to the page.
+
+Fix the cause before you retry: an entry whose code still doesn't exist is marked dead again at the next scan.
 
 ## Translation Management {#translation-management}
 
