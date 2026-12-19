@@ -25,9 +25,10 @@ which looks for these files, in order:
 
 {linenos=off}
     style/bootstrap/companies/view.php
+    modules/companies/templates/view.php
     style/_common/companies/view.php
 
-To change a page, copy the template from `style/_common/` to the same path under `style/bootstrap/` and edit the copy. Web2project uses your copy from then on, with no other configuration. The same works for the add/edit, view and list templates of every module, and for the generic `style/_common/list.php` used by modules without their own list template.
+To change a page, copy the template from `style/_common/` to the same path under `style/bootstrap/` and edit the copy. Web2project uses your copy from then on, with no other configuration. The same works for the add/edit, view and list templates of every module, and for the generic `style/_common/list.php` used by modules without their own list template. Since v5.1 an Add On module can ship its templates in its own `templates/` folder (the middle step); a copy under `style/bootstrap/` overrides those too.
 
 For colors, fonts and spacing, edit `style/bootstrap/main.css`, or add your own rules at the end of it. Use Bootstrap's classes (`d-flex`, `btn btn-primary btn-sm`, `form-control`) in any new markup.
 

@@ -31,6 +31,7 @@ Building a web2project module requires a handful of key files in a specific stru
 | /todos/addedit.js                       | optional |  | Javascript that gets included in the Add/Edit layout |
 | /todos/view.php                         | optional | [Item View](https://docs.web2project.net/docs/views.html) | View that provides a page to view the item |
 | /todos/view.js                          | optional |  | Javascript that gets included in the view layout |
+| /todos/templates/view.php               | optional | [Templates](https://docs.web2project.net/docs/upgrading-modules-to-5.html#module-templates-v51) | The module's HTML, loaded with `resolveTemplate('todos/view')` (v5.1) |
 | /todos/do_todos_aed.php                 | optional | [Primary Controller](https://docs.web2project.net/docs/primary-controller.html) | Acts as the Controller/Dispatcher for most of the primary actions |
 | /todos/companies_tab.view.todolist.php  | optional | [Subview](https://docs.web2project.net/docs/subviews.html) | Provides a embedded tab subview on the Company View page |
 
