@@ -17,13 +17,13 @@ Module details:
 * Creator(s): the dotProject Help Desk contributors
 * Maintainer(s): CaseySoftware, LLC
 * License: not stated in the repository
-* Minimum w2p Version: 5.0 (module version 5.0; version 0.8 is for v3.x and v4.x)
-* Maximum w2p Version: 5.0
+* Minimum w2p Version: 5.0 (module version 5.0.1; version 0.8 is for v3.x and v4.x)
+* Maximum w2p Version: 5.0 (5.0.1 also runs on the v5.1 release candidate)
 * Repository: [github.com/web2project/modules-helpdesk](https://github.com/web2project/modules-helpdesk)
 
 ### Installation
 
-Version 5.0 of the module needs PHP 8.3 or later; the installer checks this and the Web2Project version. Install it the usual way (see [Installing New Modules](#add-on-modules)), with two extra steps:
+Version 5.0.x of the module needs PHP 8.3 or later; the installer checks this and the Web2Project version. Install it the usual way (see [Installing New Modules](#add-on-modules)), with two extra steps:
 
 1. Before installing, make `modules/helpdesk/config.php` writable by the web server. The module's Configure page saves its settings there.
 1. After installing, give your roles access to the Help Desk module, then click “configure” to set it up.
@@ -91,6 +91,12 @@ Projects get a Help Desk tab listing their tickets. Tasks → To-do gets a “My
 I> **Who sees what.** Users see the tickets of companies they can see, plus tickets they created, are assigned to or requested. Changing or deleting tickets follows their Help Desk permissions; a view-only user can't do either. A log can be changed by the user who wrote or recorded it, or by anyone who may edit the ticket.
 
 ### Release Notes
+
+#### 5.0.1
+
+* Installs on Web2Project v5.1. On v5.1.0-rc1, installing 5.0 left out the `task_log` and `files` columns, so ticket logs couldn't be saved. If you installed 5.0 there, replace the folder (keep your `config.php`) and click “upgrade” on View Modules to add them.
+* Delete is at the bottom right of a ticket on Web2Project v5.1 and later, as on the core pages.
+* No PHP warning when a requestor from outside the host company creates a ticket.
 
 #### 5.0
 
